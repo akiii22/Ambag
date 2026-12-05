@@ -1,5 +1,6 @@
 
 import { Bell, Menu, Search } from "lucide-react";
+import { useAuth } from "../../context/useAuth";
 
 interface AppHeaderProps {
   onMenuClick: () => void;
@@ -8,6 +9,20 @@ interface AppHeaderProps {
 export default function AppHeader({
   onMenuClick,
 }: AppHeaderProps) {
+  const { user } = useAuth();
+
+  const displayName =
+    user?.displayName?.trim() ||
+    user?.email?.split("@")[0] ||
+    "Student";
+
+  const initials = displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+
   return (
     <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
       <div className="flex items-center gap-3">
@@ -47,14 +62,14 @@ export default function AppHeader({
 
         <div className="flex items-center gap-3 border-l border-slate-200 pl-3 sm:pl-5">
           <div className="hidden text-right sm:block">
-            <p className="text-sm font-semibold text-slate-800">
-              Alex Morgan
+            <p className="max-w-36 truncate text-sm font-semibold text-slate-800">
+              {displayName}
             </p>
             <p className="text-xs text-slate-400">Student</p>
           </div>
 
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
-            AM
+            {initials || "S"}
           </div>
         </div>
       </div>

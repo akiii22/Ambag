@@ -1,5 +1,5 @@
  import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
 
 import {
@@ -21,11 +21,11 @@ interface AppSidebarProps {
 }
 
 const navigation = [
-  { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "My Tasks", icon: ListTodo },
-  { label: "Subjects", icon: BookOpen },
-  { label: "Assignments", icon: ClipboardList },
-  { label: "Calendar", icon: CalendarDays },
+  { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
+  { label: "My Tasks", path: "/tasks", icon: ListTodo },
+  { label: "Subjects", path: "/subjects", icon: BookOpen },
+  { label: "Assignments", path: "/assignments", icon: ClipboardList },
+  { label: "Calendar", path: "/calendar", icon: CalendarDays },
 ];
 
 export default function AppSidebar({
@@ -91,25 +91,34 @@ async function handleSignOut() {
             Workspace
           </p>
 
-          <nav className="space-y-1">
-            {navigation.map(({ label, icon: Icon, active }) => (
-              <button
-                key={label}
-                onClick={onClose}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                <Icon size={19} strokeWidth={1.8} />
-                {label}
-                {active && (
-                  <span className="ml-auto h-2 w-2 rounded-full bg-blue-600" />
-                )}
-              </button>
-            ))}
-          </nav>
+          
+<nav className="space-y-1">
+  {navigation.map(({ label, path, icon: Icon }) => (
+    <NavLink
+      key={path}
+      to={path}
+      onClick={onClose}
+      className={({ isActive }) =>
+        `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
+          isActive
+            ? "bg-blue-50 text-blue-700"
+            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+        }`
+      }
+    >
+      {({ isActive }) => (
+        <>
+          <Icon size={19} strokeWidth={1.8} />
+          {label}
+          {isActive && (
+            <span className="ml-auto h-2 w-2 rounded-full bg-blue-600" />
+          )}
+        </>
+      )}
+    </NavLink>
+  ))}
+</nav>
+
 
           <div className="my-7 border-t border-slate-100" />
 

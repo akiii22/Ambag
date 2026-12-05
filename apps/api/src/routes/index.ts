@@ -3,6 +3,7 @@ import { Router } from "express";
 import { requireAuth } from "../middleware/auth.js";
 import { syncUserProfile } from "../modules/users/user.service.js";
 import authRouter from "../modules/auth/auth.routes.js";
+import taskRouter from "../modules/tasks/task.routes.js";
 
 const router = Router();
 
@@ -15,6 +16,8 @@ router.get("/health", (_req, res) => {
 
 // Public authentication routes
 router.use("/auth", authRouter);
+
+router.use("/tasks", taskRouter);
 
 // Protected profile route
 router.get("/auth/me", requireAuth, async (req, res, next) => {

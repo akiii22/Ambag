@@ -11,55 +11,90 @@ import {
 import StatCard from "../components/dashboard/StatCard";
 import UpcomingTasks from "../components/dashboard/UpComingTasks";
 import WeeklyProgress from "../components/dashboard/WeeklyProgress";
+import { useTasks } from "../hooks/useTasks";
+import { useAuth } from "../context/useAuth";
+
+
+
+export default function DashboardPage() {
+
+  const { user } = useAuth();
+
+  const {
+  data: tasks = [],
+  isLoading,
+  isError,
+} = useTasks();
+
+const pendingTasks = tasks.filter(
+  (task) => task.status === "todo",
+).length;
+
+const inProgressTasks = tasks.filter(
+  (task) => task.status === "in_progress",
+).length;
+
+const completedTasks = tasks.filter(
+  (task) => task.status === "completed",
+).length;
 
 const stats = [
   {
     title: "Pending Tasks",
-    value: 12,
+    value: pendingTasks,
     description: "Tasks waiting for completion",
     icon: ListTodo,
     iconColor: "text-blue-600",
     iconBackground: "bg-blue-50",
   },
   {
+    title: "In Progress",
+    value: inProgressTasks,
+    description: "Tasks currently being worked on",
+    icon: ClipboardList,
+    iconColor: "text-amber-600",
+    iconBackground: "bg-amber-50",
+  },
+  {
     title: "Completed Tasks",
-    value: 28,
+    value: completedTasks,
     description: "Great job keeping up!",
     icon: CheckCircle2,
     iconColor: "text-emerald-600",
     iconBackground: "bg-emerald-50",
   },
   {
-    title: "Assignments",
-    value: 4,
-    description: "Upcoming submissions",
-    icon: ClipboardList,
+    title: "Total Tasks",
+    value: tasks.length,
+    description: "All your academic tasks",
+    icon: BookOpen,
     iconColor: "text-violet-600",
     iconBackground: "bg-violet-50",
   },
-  {
-    title: "My Subjects",
-    value: 6,
-    description: "Active academic subjects",
-    icon: BookOpen,
-    iconColor: "text-amber-600",
-    iconBackground: "bg-amber-50",
-  },
 ];
 
-export default function DashboardPage() {
+const firstName =
+  user?.displayName?.trim().split(/\s+/)[0] ||
+  user?.email?.split("@")[0] ||
+  "Student";
+
   return (
     <main className="mx-auto w-full max-w-[1440px] space-y-8 p-4 sm:p-6 lg:p-8">
       {/* Welcome section */}
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm font-medium text-blue-600">
-            Monday, November 17, 2026
-          </p>
+  {new Date().toLocaleDateString("en-PH", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  })}
+</p>
 
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Good morning, Alex! <span>👋</span>
-          </h1>
+<h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+  Welcome back, {firstName}! <span>👋</span>
+</h1>
 
           <p className="mt-2 text-sm text-slate-500">
             Here's what's happening with your academics today.
@@ -108,11 +143,21 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map((stat) => (
-            <StatCard key={stat.title} {...stat} />
-          ))}
-        </div>
+       {isLoading ? (
+  <p className="text-sm text-slate-500">
+    Loading your statistics...
+  </p>
+) : isError ? (
+  <p className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+    Unable to load your task statistics.
+  </p>
+) : (
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    {stats.map((stat) => (
+      <StatCard key={stat.title} {...stat} />
+    ))}
+  </div>
+)}
       </section>
 
       {/* Main dashboard content */}
