@@ -1,37 +1,30 @@
 
+import { useState } from "react";
+import { Plus, X, Trash2 } from "lucide-react";
 import {
   useTasks,
   useUpdateTask,
   useDeleteTask,
 } from "../hooks/useTasks";
 
-import { useState } from "react";
-import { Plus, X, Trash2, Search } from "lucide-react";
 import CreateTaskForm from "../components/tasks/CreateTaskForm";
+import TaskFilters from "../components/tasks/TasksFilters";
+import TaskCard from "../components/tasks/TaskCard";
 
-import type { TaskStatus } from "../types/task.types";
+import type {
+  Task,
+  TaskStatus,
+  TaskPriority,
+} from "../types/task.types";
+import EditTaskForm from "../components/tasks/EditTaskForm";
+import TaskSort from "../components/tasks/TaskSort";
+import type {
+  TaskSortField,
+  SortDirection,
+} from "../components/tasks/TaskSort";
 
-const statusStyles = {
-  todo: "bg-slate-100 text-slate-600",
-  in_progress: "bg-blue-100 text-blue-700",
-  completed: "bg-emerald-100 text-emerald-700",
-};
 
-const priorityStyles = {
-  low: "bg-slate-100 text-slate-600",
-  medium: "bg-amber-100 text-amber-700",
-  high: "bg-red-100 text-red-700",
-};
 
-const filters: {
-  value: "all" | TaskStatus;
-  label: string;
-}[] = [
-  { value: "all", label: "All tasks" },
-  { value: "todo", label: "To do" },
-  { value: "in_progress", label: "In progress" },
-  { value: "completed", label: "Completed" },
-];
 
 export default function MyTasksPage() {
   const {
@@ -51,36 +44,125 @@ export default function MyTasksPage() {
     "all" | TaskStatus
   >("all");
 
+  const [activePriority, setActivePriority] = useState<
+    "all" | TaskPriority
+  >("all");
+
   const [searchQuery, setSearchQuery] = useState("");
+  const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
+
+  const [sortBy, setSortBy] = useState<TaskSortField>("dueDate");
+
+const [sortDirection, setSortDirection] =
+  useState<SortDirection>("ascending");
 
   // Calculate task counts using the complete task list.
   const filterCounts = {
     all: tasks?.length ?? 0,
-    todo:
-      tasks?.filter((task) => task.status === "todo").length ?? 0,
+    todo: tasks?.filter((task) => task.status === "todo").length ?? 0,
     in_progress:
       tasks?.filter((task) => task.status === "in_progress").length ?? 0,
     completed:
       tasks?.filter((task) => task.status === "completed").length ?? 0,
   };
 
-  // Apply search and status filters.
+  const priorityOrder = {
+  high: 3,
+  medium: 2,
+  low: 1,
+};
+
+
+  // Apply search, status, and priority filters.
   const query = searchQuery.trim().toLowerCase();
 
   const filteredTasks = (tasks ?? []).filter((task) => {
     const matchesStatus =
       activeFilter === "all" || task.status === activeFilter;
 
+    const matchesPriority =
+      activePriority === "all" ||
+      task.priority === activePriority;
+
     const matchesSearch =
       task.title.toLowerCase().includes(query) ||
       (task.description ?? "").toLowerCase().includes(query);
 
-    return matchesStatus && matchesSearch;
+    return matchesStatus && matchesPriority && matchesSearch;
   });
 
+
+const sortedTasks = [...filteredTasks].sort((a, b) => {
+  // Tasks without due dates always go last.
+  if (sortBy === "dueDate") {
+    if (!a.dueDate && !b.dueDate) return 0;
+    if (!a.dueDate) return 1;
+    if (!b.dueDate) return -1;
+  }
+
+  let comparison = 0;
+
+  switch (sortBy) {
+    case "dueDate":
+      comparison =
+        new Date(a.dueDate!).getTime() -
+        new Date(b.dueDate!).getTime();
+      break;
+
+    case "priority":
+      comparison =
+        priorityOrder[a.priority] - priorityOrder[b.priority];
+      break;
+
+    case "createdAt":
+      comparison =
+        new Date(a.createdAt).getTime() -
+        new Date(b.createdAt).getTime();
+      break;
+
+    case "title":
+      comparison = a.title.localeCompare(b.title);
+      break;
+  }
+
+  return sortDirection === "ascending"
+    ? comparison
+    : -comparison;
+});
+
+  // Reset all filters.
   const clearFilters = () => {
     setSearchQuery("");
     setActiveFilter("all");
+    setActivePriority("all");
+  };
+
+  // Update a task's status.
+  const handleStatusChange = (
+    taskId: string,
+    status: TaskStatus,
+  ) => {
+    updateTask.mutate({
+      taskId,
+      input: { status },
+    });
+  };
+
+  // Open the delete confirmation dialog.
+  const handleDeleteRequest = (taskId: string) => {
+    setTaskToDelete(taskId);
+  };
+
+  // Delete the selected task.
+  const handleConfirmDelete = async () => {
+    if (!taskToDelete) return;
+
+    try {
+      await deleteTask.mutateAsync(taskToDelete);
+      setTaskToDelete(null);
+    } catch {
+      // Keep the dialog open so the user can see the error.
+    }
   };
 
   return (
@@ -126,53 +208,33 @@ export default function MyTasksPage() {
 
         {!isLoading && !isError && (
           <>
-            {/* Search and filters */}
-            {(tasks?.length ?? 0) > 0 && (
-              <div className="mb-6 space-y-4">
-                {/* Search input */}
-                <div className="relative">
-                  <Search
-                    size={18}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  />
+           {/* Task toolbar: filters and sorting */}
+  {(tasks?.length ?? 0) > 0 && (
+    <div className="mb-8 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+      {/* Search and filters */}
+      <div className="min-w-0 flex-1">
+        <TaskFilters
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          activeFilter={activeFilter}
+          onStatusChange={setActiveFilter}
+          activePriority={activePriority}
+          onPriorityChange={setActivePriority}
+          filterCounts={filterCounts}
+        />
+      </div>
 
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(event) =>
-                      setSearchQuery(event.target.value)
-                    }
-                    placeholder="Search tasks by title or description..."
-                    aria-label="Search tasks"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                  />
-                </div>
-
-                {/* Status filter buttons */}
-                <div className="flex flex-wrap gap-2">
-                  {filters.map((filter) => (
-                    <button
-                      key={filter.value}
-                      type="button"
-                      onClick={() => setActiveFilter(filter.value)}
-                      aria-pressed={activeFilter === filter.value}
-                      className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
-                        activeFilter === filter.value
-                          ? "bg-blue-600 text-white"
-                          : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                      }`}
-                    >
-                      {filter.label}
-
-                      <span className="ml-2 opacity-75">
-                        {filterCounts[filter.value]}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
+      {/* Sorting controls */}
+      <div className="shrink-0">
+        <TaskSort
+          sortBy={sortBy}
+          sortDirection={sortDirection}
+          onSortChange={setSortBy}
+          onDirectionChange={setSortDirection}
+        />
+      </div>
+    </div>
+  )}
             {/* No tasks state */}
             {tasks?.length === 0 && (
               <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center">
@@ -196,74 +258,16 @@ export default function MyTasksPage() {
             )}
 
             {/* Task list */}
-            {filteredTasks.length > 0 && (
+            {sortedTasks.length > 0 && (
               <div className="grid gap-4">
-                {filteredTasks.map((task) => (
-                  <article
+                {sortedTasks.map((task) => (
+                  <TaskCard
                     key={task.id}
-                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-                  >
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="min-w-0 flex-1">
-                        <h2 className="font-semibold text-slate-900">
-                          {task.title}
-                        </h2>
-
-                        {task.description && (
-                          <p className="mt-2 text-sm text-slate-500">
-                            {task.description}
-                          </p>
-                        )}
-
-                        <div className="mt-4 flex flex-wrap items-center gap-2">
-                          {/* Status selector */}
-                          <select
-                            value={task.status}
-                            onChange={(event) => {
-                              updateTask.mutate({
-                                taskId: task.id,
-                                input: {
-                                  status: event.target.value as TaskStatus,
-                                },
-                              });
-                            }}
-                            className={`rounded-full border-0 px-3 py-1.5 text-xs font-medium outline-none ${statusStyles[task.status]}`}
-                            aria-label={`Change status of ${task.title}`}
-                          >
-                            <option value="todo">To do</option>
-                            <option value="in_progress">In progress</option>
-                            <option value="completed">Completed</option>
-                          </select>
-
-                          {/* Priority label */}
-                          <span
-                            className={`rounded-full px-3 py-1 text-xs font-medium ${priorityStyles[task.priority]}`}
-                          >
-                            {task.priority} priority
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Due date and delete button */}
-                      <div className="flex items-center justify-between gap-4 sm:justify-end">
-                        <span className="shrink-0 text-sm text-slate-500">
-                          {task.dueDate
-                            ? `Due ${new Date(task.dueDate).toLocaleDateString()}`
-                            : "No due date"}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => setTaskToDelete(task.id)}
-                          className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
-                          aria-label={`Delete ${task.title}`}
-                          title="Delete task"
-                        >
-                          <Trash2 size={18} />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
+                    task={task}
+                    onStatusChange={handleStatusChange}
+                    onDelete={handleDeleteRequest}
+                    onEdit={setTaskToEdit}
+                  />
                 ))}
               </div>
             )}
@@ -273,17 +277,12 @@ export default function MyTasksPage() {
               tasks.length > 0 &&
               filteredTasks.length === 0 && (
                 <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center">
-                  <Search
-                    size={28}
-                    className="mx-auto text-slate-400"
-                  />
-
-                  <h2 className="mt-3 font-semibold text-slate-800">
+                  <h2 className="font-semibold text-slate-800">
                     No matching tasks
                   </h2>
 
                   <p className="mt-2 text-sm text-slate-500">
-                    Try another search term or select a different filter.
+                    Try changing your search or filters.
                   </p>
 
                   <button
@@ -325,6 +324,35 @@ export default function MyTasksPage() {
           </div>
         </div>
       )}
+
+
+      {/* Edit task modal */}
+{taskToEdit && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+      <div className="mb-6 flex items-center justify-between">
+        <h2 className="text-xl font-bold text-slate-900">
+          Edit task
+        </h2>
+
+        <button
+          type="button"
+          onClick={() => setTaskToEdit(null)}
+          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+          aria-label="Close modal"
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      <EditTaskForm
+        task={taskToEdit}
+        onSuccess={() => setTaskToEdit(null)}
+        onCancel={() => setTaskToEdit(null)}
+      />
+    </div>
+  </div>
+)}
 
       {/* Delete confirmation dialog */}
       {taskToDelete && (
@@ -374,14 +402,7 @@ export default function MyTasksPage() {
               <button
                 type="button"
                 disabled={deleteTask.isPending}
-                onClick={async () => {
-                  try {
-                    await deleteTask.mutateAsync(taskToDelete);
-                    setTaskToDelete(null);
-                  } catch {
-                    // Keep the dialog open so the user can see the error.
-                  }
-                }}
+                onClick={handleConfirmDelete}
                 className="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {deleteTask.isPending ? "Deleting..." : "Delete task"}
@@ -393,4 +414,3 @@ export default function MyTasksPage() {
     </main>
   );
 }
-
