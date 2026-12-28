@@ -1,30 +1,31 @@
 
 import { useState } from "react";
 import { Plus, X, Trash2 } from "lucide-react";
+
 import {
   useTasks,
   useUpdateTask,
   useDeleteTask,
 } from "../hooks/useTasks";
 
+import { useSubjects } from "../hooks/useSubjects";
+
 import CreateTaskForm from "../components/tasks/CreateTaskForm";
 import TaskFilters from "../components/tasks/TasksFilters";
 import TaskCard from "../components/tasks/TaskCard";
+import EditTaskForm from "../components/tasks/EditTaskForm";
+import TaskSort from "../components/tasks/TaskSort";
 
 import type {
   Task,
   TaskStatus,
   TaskPriority,
 } from "../types/task.types";
-import EditTaskForm from "../components/tasks/EditTaskForm";
-import TaskSort from "../components/tasks/TaskSort";
+
 import type {
   TaskSortField,
   SortDirection,
 } from "../components/tasks/TaskSort";
-
-
-
 
 export default function MyTasksPage() {
   const {
@@ -33,6 +34,12 @@ export default function MyTasksPage() {
     isError,
     error,
   } = useTasks();
+
+  const {
+    data: subjects = [],
+    isLoading: isSubjectsLoading,
+    isError: isSubjectsError,
+  } = useSubjects();
 
   const updateTask = useUpdateTask();
   const deleteTask = useDeleteTask();
@@ -48,13 +55,15 @@ export default function MyTasksPage() {
     "all" | TaskPriority
   >("all");
 
+  const [activeSubject, setActiveSubject] = useState("all");
+
   const [searchQuery, setSearchQuery] = useState("");
   const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
 
   const [sortBy, setSortBy] = useState<TaskSortField>("dueDate");
 
-const [sortDirection, setSortDirection] =
-  useState<SortDirection>("ascending");
+  const [sortDirection, setSortDirection] =
+    useState<SortDirection>("ascending");
 
   // Calculate task counts using the complete task list.
   const filterCounts = {
@@ -67,13 +76,12 @@ const [sortDirection, setSortDirection] =
   };
 
   const priorityOrder = {
-  high: 3,
-  medium: 2,
-  low: 1,
-};
+    high: 3,
+    medium: 2,
+    low: 1,
+  };
 
-
-  // Apply search, status, and priority filters.
+  // Apply search, status, priority, and subject filters.
   const query = searchQuery.trim().toLowerCase();
 
   const filteredTasks = (tasks ?? []).filter((task) => {
@@ -84,57 +92,69 @@ const [sortDirection, setSortDirection] =
       activePriority === "all" ||
       task.priority === activePriority;
 
+    const matchesSubject =
+      activeSubject === "all" ||
+      (activeSubject === "unassigned"
+        ? !task.subjectId
+        : task.subjectId === activeSubject);
+
     const matchesSearch =
       task.title.toLowerCase().includes(query) ||
       (task.description ?? "").toLowerCase().includes(query);
 
-    return matchesStatus && matchesPriority && matchesSearch;
+    return (
+      matchesStatus &&
+      matchesPriority &&
+      matchesSubject &&
+      matchesSearch
+    );
   });
 
+  // Sort filtered tasks.
+  const sortedTasks = [...filteredTasks].sort((a, b) => {
+    // Tasks without due dates always go last.
+    if (sortBy === "dueDate") {
+      if (!a.dueDate && !b.dueDate) return 0;
+      if (!a.dueDate) return 1;
+      if (!b.dueDate) return -1;
+    }
 
-const sortedTasks = [...filteredTasks].sort((a, b) => {
-  // Tasks without due dates always go last.
-  if (sortBy === "dueDate") {
-    if (!a.dueDate && !b.dueDate) return 0;
-    if (!a.dueDate) return 1;
-    if (!b.dueDate) return -1;
-  }
+    let comparison = 0;
 
-  let comparison = 0;
+    switch (sortBy) {
+      case "dueDate":
+        comparison =
+          new Date(a.dueDate!).getTime() -
+          new Date(b.dueDate!).getTime();
+        break;
 
-  switch (sortBy) {
-    case "dueDate":
-      comparison =
-        new Date(a.dueDate!).getTime() -
-        new Date(b.dueDate!).getTime();
-      break;
+      case "priority":
+        comparison =
+          priorityOrder[a.priority] - priorityOrder[b.priority];
+        break;
 
-    case "priority":
-      comparison =
-        priorityOrder[a.priority] - priorityOrder[b.priority];
-      break;
+      case "createdAt":
+        comparison =
+          new Date(a.createdAt).getTime() -
+          new Date(b.createdAt).getTime();
+        break;
 
-    case "createdAt":
-      comparison =
-        new Date(a.createdAt).getTime() -
-        new Date(b.createdAt).getTime();
-      break;
+      case "title":
+        comparison = a.title.localeCompare(b.title);
+        break;
+    }
 
-    case "title":
-      comparison = a.title.localeCompare(b.title);
-      break;
-  }
-
-  return sortDirection === "ascending"
-    ? comparison
-    : -comparison;
-});
+    return sortDirection === "ascending"
+      ? comparison
+      : -comparison;
+  });
 
   // Reset all filters.
   const clearFilters = () => {
     setSearchQuery("");
     setActiveFilter("all");
     setActivePriority("all");
+    setActiveSubject("all");
   };
 
   // Update a task's status.
@@ -208,33 +228,78 @@ const sortedTasks = [...filteredTasks].sort((a, b) => {
 
         {!isLoading && !isError && (
           <>
-           {/* Task toolbar: filters and sorting */}
-  {(tasks?.length ?? 0) > 0 && (
-    <div className="mb-8 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-      {/* Search and filters */}
-      <div className="min-w-0 flex-1">
-        <TaskFilters
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          activeFilter={activeFilter}
-          onStatusChange={setActiveFilter}
-          activePriority={activePriority}
-          onPriorityChange={setActivePriority}
-          filterCounts={filterCounts}
-        />
-      </div>
+            {/* Task toolbar */}
+            {(tasks?.length ?? 0) > 0 && (
+              <div className="mb-8 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+                {/* Search and existing filters */}
+                <div className="min-w-0 flex-1 space-y-4">
+                  <TaskFilters
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    activeFilter={activeFilter}
+                    onStatusChange={setActiveFilter}
+                    activePriority={activePriority}
+                    onPriorityChange={setActivePriority}
+                    filterCounts={filterCounts}
+                  />
 
-      {/* Sorting controls */}
-      <div className="shrink-0">
-        <TaskSort
-          sortBy={sortBy}
-          sortDirection={sortDirection}
-          onSortChange={setSortBy}
-          onDirectionChange={setSortDirection}
-        />
-      </div>
-    </div>
-  )}
+                  {/* Subject filter */}
+                  <div className="max-w-xs">
+                    <label
+                      htmlFor="subject-filter"
+                      className="mb-2 block text-sm font-medium text-slate-700"
+                    >
+                      Filter by subject
+                    </label>
+
+                    <select
+                      id="subject-filter"
+                      value={activeSubject}
+                      onChange={(event) =>
+                        setActiveSubject(event.target.value)
+                      }
+                      disabled={isSubjectsLoading || isSubjectsError}
+                      className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="all">All subjects</option>
+
+                      <option value="unassigned">
+                        No subject assigned
+                      </option>
+
+                      {subjects.map((subject) => (
+                        <option key={subject.id} value={subject.id}>
+                          {subject.name}
+                        </option>
+                      ))}
+                    </select>
+
+                    {isSubjectsLoading && (
+                      <p className="mt-1 text-xs text-slate-500">
+                        Loading subjects...
+                      </p>
+                    )}
+
+                    {isSubjectsError && (
+                      <p className="mt-1 text-xs text-red-600">
+                        Unable to load subjects.
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Sorting controls */}
+                <div className="shrink-0">
+                  <TaskSort
+                    sortBy={sortBy}
+                    sortDirection={sortDirection}
+                    onSortChange={setSortBy}
+                    onDirectionChange={setSortDirection}
+                  />
+                </div>
+              </div>
+            )}
+
             {/* No tasks state */}
             {tasks?.length === 0 && (
               <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center">
@@ -325,34 +390,33 @@ const sortedTasks = [...filteredTasks].sort((a, b) => {
         </div>
       )}
 
-
       {/* Edit task modal */}
-{taskToEdit && (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-    <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-xl font-bold text-slate-900">
-          Edit task
-        </h2>
+      {taskToEdit && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-slate-900">
+                Edit task
+              </h2>
 
-        <button
-          type="button"
-          onClick={() => setTaskToEdit(null)}
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
-          aria-label="Close modal"
-        >
-          <X size={20} />
-        </button>
-      </div>
+              <button
+                type="button"
+                onClick={() => setTaskToEdit(null)}
+                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                aria-label="Close modal"
+              >
+                <X size={20} />
+              </button>
+            </div>
 
-      <EditTaskForm
-        task={taskToEdit}
-        onSuccess={() => setTaskToEdit(null)}
-        onCancel={() => setTaskToEdit(null)}
-      />
-    </div>
-  </div>
-)}
+            <EditTaskForm
+              task={taskToEdit}
+              onSuccess={() => setTaskToEdit(null)}
+              onCancel={() => setTaskToEdit(null)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Delete confirmation dialog */}
       {taskToDelete && (

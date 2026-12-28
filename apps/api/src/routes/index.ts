@@ -4,7 +4,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { syncUserProfile } from "../modules/users/user.service.js";
 import authRouter from "../modules/auth/auth.routes.js";
 import taskRouter from "../modules/tasks/task.routes.js";
-
+import subjectRouter from "../modules/subjects/subject.routes.js";
 const router = Router();
 
 router.get("/health", (_req, res) => {
@@ -18,6 +18,7 @@ router.get("/health", (_req, res) => {
 router.use("/auth", authRouter);
 
 router.use("/tasks", taskRouter);
+router.use("/subjects", subjectRouter);
 
 // Protected profile route
 router.get("/auth/me", requireAuth, async (req, res, next) => {

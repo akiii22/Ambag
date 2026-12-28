@@ -1,5 +1,5 @@
 
-import { Trash2, Pencil } from "lucide-react";
+import { Trash2, Pencil, BookOpen } from "lucide-react";
 import type { Task, TaskStatus } from "../../types/task.types";
 
 interface TaskCardProps {
@@ -64,6 +64,20 @@ export default function TaskCard({
               {task.priority} priority
             </span>
           </div>
+
+          {/* Subject */}
+          <div className="mt-3">
+            {task.subject ? (
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700">
+                <BookOpen size={14} />
+                {task.subject.name}
+              </span>
+            ) : (
+              <span className="text-xs text-slate-400">
+                No subject assigned
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -74,26 +88,26 @@ export default function TaskCard({
           </span>
 
           <div className="flex items-center gap-1">
-  <button
-    type="button"
-    onClick={() => onEdit(task)}
-    className="rounded-lg p-2 text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
-    aria-label={`Edit ${task.title}`}
-    title="Edit task"
-  >
-    <Pencil size={18} />
-  </button>
+            <button
+              type="button"
+              onClick={() => onEdit(task)}
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
+              aria-label={`Edit ${task.title}`}
+              title="Edit task"
+            >
+              <Pencil size={18} />
+            </button>
 
-  <button
-    type="button"
-    onClick={() => onDelete(task.id)}
-    className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
-    aria-label={`Delete ${task.title}`}
-    title="Delete task"
-  >
-    <Trash2 size={18} />
-  </button>
-</div>
+            <button
+              type="button"
+              onClick={() => onDelete(task.id)}
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+              aria-label={`Delete ${task.title}`}
+              title="Delete task"
+            >
+              <Trash2 size={18} />
+            </button>
+          </div>
         </div>
       </div>
     </article>
