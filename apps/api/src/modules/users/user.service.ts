@@ -23,3 +23,37 @@ export async function syncUserProfile(input: SyncUserInput) {
     },
   });
 }
+
+
+export async function searchUsers(
+  currentUserId: string,
+  query: string,
+) {
+  const searchTerm = query.trim();
+
+  if (searchTerm.length < 2) {
+    return [];
+  }
+
+  return prisma.user.findMany({
+    where: {
+      id: {
+        not: currentUserId,
+      },
+      displayName: {
+        contains: searchTerm,
+        mode: "insensitive",
+      },
+    },
+    select: {
+      id: true,
+      displayName: true,
+      avatarUrl: true,
+    },
+    take: 10,
+    orderBy: {
+      displayName: "asc",
+    },
+  });
+}
+

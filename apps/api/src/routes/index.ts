@@ -5,6 +5,8 @@ import { syncUserProfile } from "../modules/users/user.service.js";
 import authRouter from "../modules/auth/auth.routes.js";
 import taskRouter from "../modules/tasks/task.routes.js";
 import subjectRouter from "../modules/subjects/subject.routes.js";
+import groupRouter from "../modules/groups/group.routes.js";
+import userRouter from "../modules/users/user.routes.js";
 const router = Router();
 
 router.get("/health", (_req, res) => {
@@ -19,6 +21,8 @@ router.use("/auth", authRouter);
 
 router.use("/tasks", taskRouter);
 router.use("/subjects", subjectRouter);
+router.use("/groups", groupRouter);
+router.use("/users", userRouter);
 
 // Protected profile route
 router.get("/auth/me", requireAuth, async (req, res, next) => {

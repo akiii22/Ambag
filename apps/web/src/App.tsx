@@ -16,11 +16,12 @@ import MyTasksPage from "./pages/MyTasksPage";
 import SubjectsPage from "./pages/SubjectsPage";
 import AssignmentsPage from "./pages/AssignmentPage";
 import CalendarPage from "./pages/CalendarPage";
-
+import GroupsPage from "./pages/GroupsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 
 import { useAuth } from "./context/useAuth";
+import GroupDetailsPage from "./pages/GroupDetailsPage";
 
 // Protect workspace routes.
 function ProtectedRoute() {
@@ -98,6 +99,13 @@ export default function App() {
               path="/calendar"
               element={<CalendarPage />}
             />
+
+            <Route
+              path="/groups"
+              element={<GroupsPage />}
+            />
+
+            <Route path="/groups/:groupId" element={<GroupDetailsPage />} />
           </Route>
         </Route>
 

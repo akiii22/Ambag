@@ -257,6 +257,40 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumGroupRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupRole | Prisma.EnumGroupRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupRoleFilter<$PrismaModel> | $Enums.GroupRole
+}
+
+export type EnumGroupRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupRole | Prisma.EnumGroupRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupRoleWithAggregatesFilter<$PrismaModel> | $Enums.GroupRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGroupRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGroupRoleFilter<$PrismaModel>
+}
+
+export type EnumGroupInvitationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupInvitationStatus | Prisma.EnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupInvitationStatusFilter<$PrismaModel> | $Enums.GroupInvitationStatus
+}
+
+export type EnumGroupInvitationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupInvitationStatus | Prisma.EnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupInvitationStatusWithAggregatesFilter<$PrismaModel> | $Enums.GroupInvitationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGroupInvitationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGroupInvitationStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -507,6 +541,40 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumGroupRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupRole | Prisma.EnumGroupRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupRoleFilter<$PrismaModel> | $Enums.GroupRole
+}
+
+export type NestedEnumGroupRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupRole | Prisma.EnumGroupRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupRole[] | Prisma.ListEnumGroupRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupRoleWithAggregatesFilter<$PrismaModel> | $Enums.GroupRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGroupRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGroupRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumGroupInvitationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupInvitationStatus | Prisma.EnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupInvitationStatusFilter<$PrismaModel> | $Enums.GroupInvitationStatus
+}
+
+export type NestedEnumGroupInvitationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GroupInvitationStatus | Prisma.EnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GroupInvitationStatus[] | Prisma.ListEnumGroupInvitationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGroupInvitationStatusWithAggregatesFilter<$PrismaModel> | $Enums.GroupInvitationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGroupInvitationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGroupInvitationStatusFilter<$PrismaModel>
 }
 
 

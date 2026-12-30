@@ -185,6 +185,12 @@ export type UserWhereInput = {
   memberships?: Prisma.SchoolMembershipListRelationFilter
   subjects?: Prisma.SubjectListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
+  ownedGroups?: Prisma.GroupListRelationFilter
+  groupMemberships?: Prisma.GroupMembershipListRelationFilter
+  sentGroupInvitations?: Prisma.GroupInvitationListRelationFilter
+  receivedGroupInvitations?: Prisma.GroupInvitationListRelationFilter
+  createdGroupTasks?: Prisma.GroupTaskListRelationFilter
+  assignedGroupTasks?: Prisma.GroupTaskListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -196,6 +202,12 @@ export type UserOrderByWithRelationInput = {
   memberships?: Prisma.SchoolMembershipOrderByRelationAggregateInput
   subjects?: Prisma.SubjectOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
+  ownedGroups?: Prisma.GroupOrderByRelationAggregateInput
+  groupMemberships?: Prisma.GroupMembershipOrderByRelationAggregateInput
+  sentGroupInvitations?: Prisma.GroupInvitationOrderByRelationAggregateInput
+  receivedGroupInvitations?: Prisma.GroupInvitationOrderByRelationAggregateInput
+  createdGroupTasks?: Prisma.GroupTaskOrderByRelationAggregateInput
+  assignedGroupTasks?: Prisma.GroupTaskOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -210,6 +222,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   memberships?: Prisma.SchoolMembershipListRelationFilter
   subjects?: Prisma.SubjectListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
+  ownedGroups?: Prisma.GroupListRelationFilter
+  groupMemberships?: Prisma.GroupMembershipListRelationFilter
+  sentGroupInvitations?: Prisma.GroupInvitationListRelationFilter
+  receivedGroupInvitations?: Prisma.GroupInvitationListRelationFilter
+  createdGroupTasks?: Prisma.GroupTaskListRelationFilter
+  assignedGroupTasks?: Prisma.GroupTaskListRelationFilter
 }, "id">
 
 export type UserOrderByWithAggregationInput = {
@@ -243,6 +261,12 @@ export type UserCreateInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
   tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -254,6 +278,12 @@ export type UserUncheckedCreateInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserUpdateInput = {
@@ -265,6 +295,12 @@ export type UserUpdateInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -276,6 +312,12 @@ export type UserUncheckedUpdateInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -329,6 +371,11 @@ export type UserMinOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -385,6 +432,92 @@ export type UserUpdateOneRequiredWithoutTasksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTasksInput, Prisma.UserUpdateWithoutTasksInput>, Prisma.UserUncheckedUpdateWithoutTasksInput>
 }
 
+export type UserCreateNestedOneWithoutOwnedGroupsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedGroupsInput, Prisma.UserUncheckedCreateWithoutOwnedGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOwnedGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedGroupsInput, Prisma.UserUncheckedCreateWithoutOwnedGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedGroupsInput
+  upsert?: Prisma.UserUpsertWithoutOwnedGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOwnedGroupsInput, Prisma.UserUpdateWithoutOwnedGroupsInput>, Prisma.UserUncheckedUpdateWithoutOwnedGroupsInput>
+}
+
+export type UserCreateNestedOneWithoutGroupMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupMembershipsInput, Prisma.UserUncheckedCreateWithoutGroupMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutGroupMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupMembershipsInput, Prisma.UserUncheckedCreateWithoutGroupMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutGroupMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGroupMembershipsInput, Prisma.UserUpdateWithoutGroupMembershipsInput>, Prisma.UserUncheckedUpdateWithoutGroupMembershipsInput>
+}
+
+export type UserCreateNestedOneWithoutSentGroupInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutSentGroupInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentGroupInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReceivedGroupInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedGroupInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedGroupInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSentGroupInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutSentGroupInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentGroupInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutSentGroupInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentGroupInvitationsInput, Prisma.UserUpdateWithoutSentGroupInvitationsInput>, Prisma.UserUncheckedUpdateWithoutSentGroupInvitationsInput>
+}
+
+export type UserUpdateOneRequiredWithoutReceivedGroupInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedGroupInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedGroupInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedGroupInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedGroupInvitationsInput, Prisma.UserUpdateWithoutReceivedGroupInvitationsInput>, Prisma.UserUncheckedUpdateWithoutReceivedGroupInvitationsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedGroupTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedGroupTasksInput, Prisma.UserUncheckedCreateWithoutCreatedGroupTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedGroupTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssignedGroupTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedGroupTasksInput, Prisma.UserUncheckedCreateWithoutAssignedGroupTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedGroupTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedGroupTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedGroupTasksInput, Prisma.UserUncheckedCreateWithoutCreatedGroupTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedGroupTasksInput
+  upsert?: Prisma.UserUpsertWithoutCreatedGroupTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedGroupTasksInput, Prisma.UserUpdateWithoutCreatedGroupTasksInput>, Prisma.UserUncheckedUpdateWithoutCreatedGroupTasksInput>
+}
+
+export type UserUpdateOneWithoutAssignedGroupTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedGroupTasksInput, Prisma.UserUncheckedCreateWithoutAssignedGroupTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedGroupTasksInput
+  upsert?: Prisma.UserUpsertWithoutAssignedGroupTasksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedGroupTasksInput, Prisma.UserUpdateWithoutAssignedGroupTasksInput>, Prisma.UserUncheckedUpdateWithoutAssignedGroupTasksInput>
+}
+
 export type UserCreateWithoutMembershipsInput = {
   id: string
   displayName?: string | null
@@ -393,6 +526,12 @@ export type UserCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
   tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -403,6 +542,12 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -429,6 +574,12 @@ export type UserUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -439,6 +590,12 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserCreateWithoutSubjectsInput = {
@@ -449,6 +606,12 @@ export type UserCreateWithoutSubjectsInput = {
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserUncheckedCreateWithoutSubjectsInput = {
@@ -459,6 +622,12 @@ export type UserUncheckedCreateWithoutSubjectsInput = {
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserCreateOrConnectWithoutSubjectsInput = {
@@ -485,6 +654,12 @@ export type UserUpdateWithoutSubjectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubjectsInput = {
@@ -495,6 +670,12 @@ export type UserUncheckedUpdateWithoutSubjectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserCreateWithoutTasksInput = {
@@ -505,6 +686,12 @@ export type UserCreateWithoutTasksInput = {
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserUncheckedCreateWithoutTasksInput = {
@@ -515,6 +702,12 @@ export type UserUncheckedCreateWithoutTasksInput = {
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
 }
 
 export type UserCreateOrConnectWithoutTasksInput = {
@@ -541,6 +734,12 @@ export type UserUpdateWithoutTasksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksInput = {
@@ -551,6 +750,492 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserCreateWithoutOwnedGroupsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutOwnedGroupsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutOwnedGroupsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedGroupsInput, Prisma.UserUncheckedCreateWithoutOwnedGroupsInput>
+}
+
+export type UserUpsertWithoutOwnedGroupsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOwnedGroupsInput, Prisma.UserUncheckedUpdateWithoutOwnedGroupsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedGroupsInput, Prisma.UserUncheckedCreateWithoutOwnedGroupsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOwnedGroupsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOwnedGroupsInput, Prisma.UserUncheckedUpdateWithoutOwnedGroupsInput>
+}
+
+export type UserUpdateWithoutOwnedGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOwnedGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserCreateWithoutGroupMembershipsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutGroupMembershipsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutGroupMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupMembershipsInput, Prisma.UserUncheckedCreateWithoutGroupMembershipsInput>
+}
+
+export type UserUpsertWithoutGroupMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGroupMembershipsInput, Prisma.UserUncheckedUpdateWithoutGroupMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupMembershipsInput, Prisma.UserUncheckedCreateWithoutGroupMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGroupMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGroupMembershipsInput, Prisma.UserUncheckedUpdateWithoutGroupMembershipsInput>
+}
+
+export type UserUpdateWithoutGroupMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserCreateWithoutSentGroupInvitationsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutSentGroupInvitationsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutSentGroupInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutSentGroupInvitationsInput>
+}
+
+export type UserCreateWithoutReceivedGroupInvitationsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutReceivedGroupInvitationsInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutReceivedGroupInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedGroupInvitationsInput>
+}
+
+export type UserUpsertWithoutSentGroupInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentGroupInvitationsInput, Prisma.UserUncheckedUpdateWithoutSentGroupInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutSentGroupInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentGroupInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentGroupInvitationsInput, Prisma.UserUncheckedUpdateWithoutSentGroupInvitationsInput>
+}
+
+export type UserUpdateWithoutSentGroupInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentGroupInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUpsertWithoutReceivedGroupInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedGroupInvitationsInput, Prisma.UserUncheckedUpdateWithoutReceivedGroupInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedGroupInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedGroupInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedGroupInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedGroupInvitationsInput, Prisma.UserUncheckedUpdateWithoutReceivedGroupInvitationsInput>
+}
+
+export type UserUpdateWithoutReceivedGroupInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedGroupInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserCreateWithoutCreatedGroupTasksInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  assignedGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutCreatedGroupTasksInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutCreatedGroupTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedGroupTasksInput, Prisma.UserUncheckedCreateWithoutCreatedGroupTasksInput>
+}
+
+export type UserCreateWithoutAssignedGroupTasksInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutAssignedGroupTasksInput = {
+  id: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOwnerInput
+  ownedGroups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutAssignedGroupTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedGroupTasksInput, Prisma.UserUncheckedCreateWithoutAssignedGroupTasksInput>
+}
+
+export type UserUpsertWithoutCreatedGroupTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedGroupTasksInput, Prisma.UserUncheckedUpdateWithoutCreatedGroupTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedGroupTasksInput, Prisma.UserUncheckedCreateWithoutCreatedGroupTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedGroupTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedGroupTasksInput, Prisma.UserUncheckedUpdateWithoutCreatedGroupTasksInput>
+}
+
+export type UserUpdateWithoutCreatedGroupTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedGroupTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  assignedGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUpsertWithoutAssignedGroupTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedGroupTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedGroupTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedGroupTasksInput, Prisma.UserUncheckedCreateWithoutAssignedGroupTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedGroupTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedGroupTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedGroupTasksInput>
+}
+
+export type UserUpdateWithoutAssignedGroupTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedGroupTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedGroups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedGroupInvitations?: Prisma.GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdGroupTasks?: Prisma.GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -562,12 +1247,24 @@ export type UserCountOutputType = {
   memberships: number
   subjects: number
   tasks: number
+  ownedGroups: number
+  groupMemberships: number
+  sentGroupInvitations: number
+  receivedGroupInvitations: number
+  createdGroupTasks: number
+  assignedGroupTasks: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   subjects?: boolean | UserCountOutputTypeCountSubjectsArgs
   tasks?: boolean | UserCountOutputTypeCountTasksArgs
+  ownedGroups?: boolean | UserCountOutputTypeCountOwnedGroupsArgs
+  groupMemberships?: boolean | UserCountOutputTypeCountGroupMembershipsArgs
+  sentGroupInvitations?: boolean | UserCountOutputTypeCountSentGroupInvitationsArgs
+  receivedGroupInvitations?: boolean | UserCountOutputTypeCountReceivedGroupInvitationsArgs
+  createdGroupTasks?: boolean | UserCountOutputTypeCountCreatedGroupTasksArgs
+  assignedGroupTasks?: boolean | UserCountOutputTypeCountAssignedGroupTasksArgs
 }
 
 /**
@@ -601,6 +1298,48 @@ export type UserCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.TaskWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOwnedGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountGroupMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupMembershipWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentGroupInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupInvitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedGroupInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupInvitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedGroupTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupTaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedGroupTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupTaskWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -611,6 +1350,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   subjects?: boolean | Prisma.User$subjectsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
+  ownedGroups?: boolean | Prisma.User$ownedGroupsArgs<ExtArgs>
+  groupMemberships?: boolean | Prisma.User$groupMembershipsArgs<ExtArgs>
+  sentGroupInvitations?: boolean | Prisma.User$sentGroupInvitationsArgs<ExtArgs>
+  receivedGroupInvitations?: boolean | Prisma.User$receivedGroupInvitationsArgs<ExtArgs>
+  createdGroupTasks?: boolean | Prisma.User$createdGroupTasksArgs<ExtArgs>
+  assignedGroupTasks?: boolean | Prisma.User$assignedGroupTasksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -643,6 +1388,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   subjects?: boolean | Prisma.User$subjectsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
+  ownedGroups?: boolean | Prisma.User$ownedGroupsArgs<ExtArgs>
+  groupMemberships?: boolean | Prisma.User$groupMembershipsArgs<ExtArgs>
+  sentGroupInvitations?: boolean | Prisma.User$sentGroupInvitationsArgs<ExtArgs>
+  receivedGroupInvitations?: boolean | Prisma.User$receivedGroupInvitationsArgs<ExtArgs>
+  createdGroupTasks?: boolean | Prisma.User$createdGroupTasksArgs<ExtArgs>
+  assignedGroupTasks?: boolean | Prisma.User$assignedGroupTasksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -654,6 +1405,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     memberships: Prisma.$SchoolMembershipPayload<ExtArgs>[]
     subjects: Prisma.$SubjectPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
+    ownedGroups: Prisma.$GroupPayload<ExtArgs>[]
+    groupMemberships: Prisma.$GroupMembershipPayload<ExtArgs>[]
+    sentGroupInvitations: Prisma.$GroupInvitationPayload<ExtArgs>[]
+    receivedGroupInvitations: Prisma.$GroupInvitationPayload<ExtArgs>[]
+    createdGroupTasks: Prisma.$GroupTaskPayload<ExtArgs>[]
+    assignedGroupTasks: Prisma.$GroupTaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1058,6 +1815,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subjects<T extends Prisma.User$subjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ownedGroups<T extends Prisma.User$ownedGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupMemberships<T extends Prisma.User$groupMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentGroupInvitations<T extends Prisma.User$sentGroupInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentGroupInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedGroupInvitations<T extends Prisma.User$receivedGroupInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedGroupInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdGroupTasks<T extends Prisma.User$createdGroupTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdGroupTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedGroupTasks<T extends Prisma.User$assignedGroupTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedGroupTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1554,6 +2317,150 @@ export type User$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.ownedGroups
+ */
+export type User$ownedGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Group
+   */
+  select?: Prisma.GroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Group
+   */
+  omit?: Prisma.GroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupInclude<ExtArgs> | null
+  where?: Prisma.GroupWhereInput
+  orderBy?: Prisma.GroupOrderByWithRelationInput | Prisma.GroupOrderByWithRelationInput[]
+  cursor?: Prisma.GroupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupScalarFieldEnum | Prisma.GroupScalarFieldEnum[]
+}
+
+/**
+ * User.groupMemberships
+ */
+export type User$groupMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupMembership
+   */
+  select?: Prisma.GroupMembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupMembership
+   */
+  omit?: Prisma.GroupMembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupMembershipInclude<ExtArgs> | null
+  where?: Prisma.GroupMembershipWhereInput
+  orderBy?: Prisma.GroupMembershipOrderByWithRelationInput | Prisma.GroupMembershipOrderByWithRelationInput[]
+  cursor?: Prisma.GroupMembershipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupMembershipScalarFieldEnum | Prisma.GroupMembershipScalarFieldEnum[]
+}
+
+/**
+ * User.sentGroupInvitations
+ */
+export type User$sentGroupInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupInvitation
+   */
+  select?: Prisma.GroupInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupInvitation
+   */
+  omit?: Prisma.GroupInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupInvitationInclude<ExtArgs> | null
+  where?: Prisma.GroupInvitationWhereInput
+  orderBy?: Prisma.GroupInvitationOrderByWithRelationInput | Prisma.GroupInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.GroupInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupInvitationScalarFieldEnum | Prisma.GroupInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.receivedGroupInvitations
+ */
+export type User$receivedGroupInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupInvitation
+   */
+  select?: Prisma.GroupInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupInvitation
+   */
+  omit?: Prisma.GroupInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupInvitationInclude<ExtArgs> | null
+  where?: Prisma.GroupInvitationWhereInput
+  orderBy?: Prisma.GroupInvitationOrderByWithRelationInput | Prisma.GroupInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.GroupInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupInvitationScalarFieldEnum | Prisma.GroupInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.createdGroupTasks
+ */
+export type User$createdGroupTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupTask
+   */
+  select?: Prisma.GroupTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupTask
+   */
+  omit?: Prisma.GroupTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupTaskInclude<ExtArgs> | null
+  where?: Prisma.GroupTaskWhereInput
+  orderBy?: Prisma.GroupTaskOrderByWithRelationInput | Prisma.GroupTaskOrderByWithRelationInput[]
+  cursor?: Prisma.GroupTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupTaskScalarFieldEnum | Prisma.GroupTaskScalarFieldEnum[]
+}
+
+/**
+ * User.assignedGroupTasks
+ */
+export type User$assignedGroupTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupTask
+   */
+  select?: Prisma.GroupTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupTask
+   */
+  omit?: Prisma.GroupTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupTaskInclude<ExtArgs> | null
+  where?: Prisma.GroupTaskWhereInput
+  orderBy?: Prisma.GroupTaskOrderByWithRelationInput | Prisma.GroupTaskOrderByWithRelationInput[]
+  cursor?: Prisma.GroupTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupTaskScalarFieldEnum | Prisma.GroupTaskScalarFieldEnum[]
 }
 
 /**

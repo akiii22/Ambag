@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -17,7 +16,7 @@ enum SchoolRole {
   @@map("school_role")
 }
 
-// MEMBERSHIP STATUS
+// SCHOOL MEMBERSHIP STATUS
 enum MembershipStatus {
   invited
   active
@@ -26,7 +25,7 @@ enum MembershipStatus {
   @@map("membership_status")
 }
 
-// TASK STATUS
+// PERSONAL AND GROUP TASK STATUS
 enum TaskStatus {
   todo
   in_progress
@@ -44,19 +43,49 @@ enum TaskPriority {
   @@map("task_priority")
 }
 
+// GROUP MEMBER ROLES
+enum GroupRole {
+  owner
+  admin
+  member
+
+  @@map("group_role")
+}
+
+// GROUP INVITATION STATUS
+enum GroupInvitationStatus {
+  pending
+  accepted
+  declined
+  cancelled
+
+  @@map("group_invitation_status")
+}
+
 // USER PROFILE
 // ID comes from Supabase Auth.
 model User {
-  id          String   @id @db.Uuid
-  displayName String?  @map("display_name") @db.VarChar(100)
-  avatarUrl   String?  @map("avatar_url") @db.Text
+  id          String  @id @db.Uuid
+  displayName String? @map("display_name") @db.VarChar(100)
+  avatarUrl   String? @map("avatar_url") @db.Text
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
+  // School relationships
   memberships SchoolMembership[]
-  subjects    Subject[]
-  tasks       Task[]
+
+  // Personal workspace
+  subjects Subject[]
+  tasks    Task[]
+
+  // Collaboration relationships
+  ownedGroups              Group[]
+  groupMemberships         GroupMembership[]
+  sentGroupInvitations     GroupInvitation[] @relation("InvitationSender")
+  receivedGroupInvitations GroupInvitation[] @relation("InvitationRecipient")
+  createdGroupTasks        GroupTask[]       @relation("GroupTaskCreator")
+  assignedGroupTasks       GroupTask[]       @relation("GroupTaskAssignee")
 
   @@map("users")
 }
@@ -108,7 +137,7 @@ model Subject {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  owner User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner  User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   school School? @relation(fields: [schoolId], references: [id], onDelete: SetNull)
 
   tasks Task[]
@@ -117,7 +146,7 @@ model Subject {
   @@map("subjects")
 }
 
-// TASK
+// PERSONAL TASK
 model Task {
   id          String  @id @default(uuid()) @db.Uuid
   title       String  @db.VarChar(150)
@@ -126,7 +155,7 @@ model Task {
   status   TaskStatus   @default(todo)
   priority TaskPriority @default(medium)
 
-  dueDate      DateTime? @map("due_date") @db.Timestamptz(6)
+  dueDate     DateTime? @map("due_date") @db.Timestamptz(6)
   completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
 
   ownerId   String  @map("owner_id") @db.Uuid
@@ -135,11 +164,105 @@ model Task {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  owner   User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner   User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   subject Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
 
   @@index([ownerId, status])
   @@index([ownerId, dueDate])
   @@index([subjectId])
   @@map("tasks")
+}
+
+// GROUP WORKSPACE
+model Group {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @db.VarChar(100)
+  description String? @db.Text
+
+  ownerId String @map("owner_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  owner       User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  memberships GroupMembership[]
+  invitations GroupInvitation[]
+  tasks       GroupTask[]
+
+  @@index([ownerId])
+  @@map("groups")
+}
+
+// GROUP MEMBERSHIP
+model GroupMembership {
+  id      String @id @default(uuid()) @db.Uuid
+  groupId String @map("group_id") @db.Uuid
+  userId  String @map("user_id") @db.Uuid
+
+  role GroupRole @default(member)
+
+  joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(6)
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@index([userId])
+  @@map("group_memberships")
+}
+
+// GROUP INVITATION
+
+model GroupInvitation {
+  id      String @id @default(uuid()) @db.Uuid
+  groupId String @map("group_id") @db.Uuid
+
+  inviterId String @map("inviter_id") @db.Uuid
+  inviteeId String @map("invitee_id") @db.Uuid
+
+  status GroupInvitationStatus @default(pending)
+
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  respondedAt DateTime? @map("responded_at") @db.Timestamptz(6)
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  inviter User @relation("InvitationSender", fields: [inviterId], references: [id], onDelete: Cascade)
+
+  invitee User @relation("InvitationRecipient", fields: [inviteeId], references: [id], onDelete: Cascade)
+
+  @@index([inviteeId, status])
+  @@index([groupId, status])
+  @@map("group_invitations")
+}
+
+// SHARED GROUP TASK
+
+model GroupTask {
+  id          String  @id @default(uuid()) @db.Uuid
+  title       String  @db.VarChar(150)
+  description String? @db.Text
+
+  status   TaskStatus   @default(todo)
+  priority TaskPriority @default(medium)
+
+  dueDate     DateTime? @map("due_date") @db.Timestamptz(6)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+
+  groupId      String  @map("group_id") @db.Uuid
+  createdById  String  @map("created_by_id") @db.Uuid
+  assignedToId String? @map("assigned_to_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  createdBy User @relation("GroupTaskCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  assignedTo User? @relation("GroupTaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([groupId, status])
+  @@index([assignedToId, status])
+  @@map("group_tasks")
 }

@@ -66,3 +66,23 @@ export type Subject = Prisma.SubjectModel
  * 
  */
 export type Task = Prisma.TaskModel
+/**
+ * Model Group
+ * 
+ */
+export type Group = Prisma.GroupModel
+/**
+ * Model GroupMembership
+ * 
+ */
+export type GroupMembership = Prisma.GroupMembershipModel
+/**
+ * Model GroupInvitation
+ * 
+ */
+export type GroupInvitation = Prisma.GroupInvitationModel
+/**
+ * Model GroupTask
+ * 
+ */
+export type GroupTask = Prisma.GroupTaskModel

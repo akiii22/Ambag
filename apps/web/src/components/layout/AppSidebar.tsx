@@ -13,19 +13,20 @@ import {
   HelpCircle,
   LogOut,
   X,
+  UsersRound,
 } from "lucide-react";
 
 interface AppSidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
 const navigation = [
   { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
   { label: "My Tasks", path: "/tasks", icon: ListTodo },
   { label: "Subjects", path: "/subjects", icon: BookOpen },
   { label: "Assignments", path: "/assignments", icon: ClipboardList },
   { label: "Calendar", path: "/calendar", icon: CalendarDays },
+  {label: "Groups", path: "/groups", icon: UsersRound },
 ];
 
 export default function AppSidebar({
