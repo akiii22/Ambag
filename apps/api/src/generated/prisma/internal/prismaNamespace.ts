@@ -1134,6 +1134,8 @@ export const UserScalarFieldEnum = {
   id: 'id',
   displayName: 'displayName',
   avatarUrl: 'avatarUrl',
+  username: 'username',
+  discoverability: 'discoverability',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1290,6 +1292,20 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'UserDiscoverability'
+ */
+export type EnumUserDiscoverabilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserDiscoverability'>
+    
+
+
+/**
+ * Reference to a field of type 'UserDiscoverability[]'
+ */
+export type ListEnumUserDiscoverabilityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserDiscoverability[]'>
     
 
 

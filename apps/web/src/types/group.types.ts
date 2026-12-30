@@ -75,3 +75,10 @@ export interface GroupDetails extends Omit<Group, "memberships"> {
   owner: GroupOwner;
   memberships: GroupMember[];
 }
+
+export interface StudentSearchResult {
+  id: string;
+  username: string;
+  displayName: string | null;
+  avatarUrl: string | null;
+}

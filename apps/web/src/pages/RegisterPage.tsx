@@ -1,13 +1,18 @@
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { Eye, EyeOff, LoaderCircle, CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/useAuth";
+import { userService } from "../services/user.service";
 
 export default function RegisterPage() {
   const { register, isAuthenticated } = useAuth();
 
   const [displayName, setDisplayName] = useState("");
+  const [username, setUsername] = useState("");
+const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null);
+const [isCheckingUsername, setIsCheckingUsername] = useState(false);
+const [usernameError, setUsernameError] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -19,6 +24,45 @@ export default function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
 
+
+useEffect(() => {
+  const normalizedUsername = username.trim().toLowerCase();
+
+  if (!/^[a-z0-9_]{3,30}$/.test(normalizedUsername)) {
+    return;
+  }
+
+  let isActive = true;
+
+  const timeoutId = setTimeout(async () => {
+    setIsCheckingUsername(true);
+
+    try {
+      const available =
+        await userService.checkUsernameAvailability(normalizedUsername);
+
+      if (isActive) {
+        setUsernameAvailable(available);
+        setUsernameError("");
+      }
+    } catch {
+      if (isActive) {
+        setUsernameError("Unable to check username availability.");
+      }
+    } finally {
+      if (isActive) {
+        setIsCheckingUsername(false);
+      }
+    }
+  }, 400);
+
+  return () => {
+    isActive = false;
+    clearTimeout(timeoutId);
+  };
+}, [username]);
+
+
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
@@ -29,6 +73,19 @@ export default function RegisterPage() {
 
     const trimmedName = displayName.trim();
     const trimmedEmail = email.trim();
+    const normalizedUsername = username.trim().toLowerCase();
+
+if (!/^[a-z0-9_]{3,30}$/.test(normalizedUsername)) {
+  setError(
+    "Username must be 3–30 characters and contain only letters, numbers, and underscores.",
+  );
+  return;
+}
+
+if (usernameAvailable !== true) {
+  setError("Please choose an available username before registering.");
+  return;
+}
 
     if (trimmedName.length < 2 || trimmedName.length > 100) {
       setError("Your name must be between 2 and 100 characters.");
@@ -49,10 +106,11 @@ export default function RegisterPage() {
 
     try {
       const result = await register({
-        displayName: trimmedName,
-        email: trimmedEmail,
-        password,
-      });
+  displayName: trimmedName,
+  username: normalizedUsername,
+  email: trimmedEmail,
+  password,
+});
 
       setSuccessMessage(
         result.requiresEmailConfirmation
@@ -137,6 +195,63 @@ export default function RegisterPage() {
                   className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
+
+
+<div>
+  <label
+    htmlFor="username"
+    className="mb-2 block text-sm font-medium text-slate-700"
+  >
+    Username
+  </label>
+
+  <input
+    id="username"
+    type="text"
+    autoComplete="username"
+    required
+    minLength={3}
+    maxLength={30}
+    value={username}
+    onChange={(event) => {
+      setUsername(event.target.value.toLowerCase());
+      setUsernameAvailable(null);
+      setUsernameError("");
+      setIsCheckingUsername(false);
+    }}
+    placeholder="Choose a username"
+    className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+  />
+
+  <p className="mt-2 text-xs text-slate-500">
+    Use 3–30 characters. Letters, numbers, and underscores only.
+  </p>
+
+  {isCheckingUsername && (
+    <p className="mt-2 text-xs text-slate-500">
+      Checking username availability...
+    </p>
+  )}
+
+  {!isCheckingUsername && usernameAvailable === true && (
+    <p className="mt-2 text-xs text-emerald-600">
+      Username is available!
+    </p>
+  )}
+
+  {!isCheckingUsername && usernameAvailable === false && (
+    <p className="mt-2 text-xs text-red-600">
+      Username is already taken.
+    </p>
+  )}
+
+  {usernameError && (
+    <p className="mt-2 text-xs text-red-600">
+      {usernameError}
+    </p>
+  )}
+</div>
+
 
               <div>
                 <label

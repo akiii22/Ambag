@@ -62,3 +62,12 @@ export const GroupInvitationStatus = {
 } as const
 
 export type GroupInvitationStatus = (typeof GroupInvitationStatus)[keyof typeof GroupInvitationStatus]
+
+
+export const UserDiscoverability = {
+  SCHOOL_ONLY: 'SCHOOL_ONLY',
+  ALL_STUDENTS: 'ALL_STUDENTS',
+  NOBODY: 'NOBODY'
+} as const
+
+export type UserDiscoverability = (typeof UserDiscoverability)[keyof typeof UserDiscoverability]

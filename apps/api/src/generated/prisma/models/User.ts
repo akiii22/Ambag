@@ -28,6 +28,8 @@ export type UserMinAggregateOutputType = {
   id: string | null
   displayName: string | null
   avatarUrl: string | null
+  username: string | null
+  discoverability: $Enums.UserDiscoverability | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +38,8 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   displayName: string | null
   avatarUrl: string | null
+  username: string | null
+  discoverability: $Enums.UserDiscoverability | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +48,8 @@ export type UserCountAggregateOutputType = {
   id: number
   displayName: number
   avatarUrl: number
+  username: number
+  discoverability: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +60,8 @@ export type UserMinAggregateInputType = {
   id?: true
   displayName?: true
   avatarUrl?: true
+  username?: true
+  discoverability?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +70,8 @@ export type UserMaxAggregateInputType = {
   id?: true
   displayName?: true
   avatarUrl?: true
+  username?: true
+  discoverability?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +80,8 @@ export type UserCountAggregateInputType = {
   id?: true
   displayName?: true
   avatarUrl?: true
+  username?: true
+  discoverability?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +163,8 @@ export type UserGroupByOutputType = {
   id: string
   displayName: string | null
   avatarUrl: string | null
+  username: string
+  discoverability: $Enums.UserDiscoverability
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -180,6 +194,8 @@ export type UserWhereInput = {
   id?: Prisma.UuidFilter<"User"> | string
   displayName?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  username?: Prisma.StringFilter<"User"> | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFilter<"User"> | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.SchoolMembershipListRelationFilter
@@ -197,6 +213,8 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrder
+  discoverability?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   memberships?: Prisma.SchoolMembershipOrderByRelationAggregateInput
@@ -212,11 +230,13 @@ export type UserOrderByWithRelationInput = {
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  username?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   displayName?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  discoverability?: Prisma.EnumUserDiscoverabilityFilter<"User"> | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.SchoolMembershipListRelationFilter
@@ -228,12 +248,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   receivedGroupInvitations?: Prisma.GroupInvitationListRelationFilter
   createdGroupTasks?: Prisma.GroupTaskListRelationFilter
   assignedGroupTasks?: Prisma.GroupTaskListRelationFilter
-}, "id">
+}, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrder
+  discoverability?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -248,6 +270,8 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"User"> | string
   displayName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  username?: Prisma.StringWithAggregatesFilter<"User"> | string
+  discoverability?: Prisma.EnumUserDiscoverabilityWithAggregatesFilter<"User"> | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -256,6 +280,8 @@ export type UserCreateInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -273,6 +299,8 @@ export type UserUncheckedCreateInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -290,6 +318,8 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -307,6 +337,8 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -324,6 +356,8 @@ export type UserCreateManyInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -332,6 +366,8 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -340,6 +376,8 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -348,6 +386,8 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  discoverability?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -356,6 +396,8 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  discoverability?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -364,6 +406,8 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  discoverability?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -384,6 +428,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type EnumUserDiscoverabilityFieldUpdateOperationsInput = {
+  set?: $Enums.UserDiscoverability
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -522,6 +570,8 @@ export type UserCreateWithoutMembershipsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   subjects?: Prisma.SubjectCreateNestedManyWithoutOwnerInput
@@ -538,6 +588,8 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutOwnerInput
@@ -570,6 +622,8 @@ export type UserUpdateWithoutMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subjects?: Prisma.SubjectUpdateManyWithoutOwnerNestedInput
@@ -586,6 +640,8 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subjects?: Prisma.SubjectUncheckedUpdateManyWithoutOwnerNestedInput
@@ -602,6 +658,8 @@ export type UserCreateWithoutSubjectsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -618,6 +676,8 @@ export type UserUncheckedCreateWithoutSubjectsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -650,6 +710,8 @@ export type UserUpdateWithoutSubjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -666,6 +728,8 @@ export type UserUncheckedUpdateWithoutSubjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -682,6 +746,8 @@ export type UserCreateWithoutTasksInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -698,6 +764,8 @@ export type UserUncheckedCreateWithoutTasksInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -730,6 +798,8 @@ export type UserUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -746,6 +816,8 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -762,6 +834,8 @@ export type UserCreateWithoutOwnedGroupsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -778,6 +852,8 @@ export type UserUncheckedCreateWithoutOwnedGroupsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -810,6 +886,8 @@ export type UserUpdateWithoutOwnedGroupsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -826,6 +904,8 @@ export type UserUncheckedUpdateWithoutOwnedGroupsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -842,6 +922,8 @@ export type UserCreateWithoutGroupMembershipsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -858,6 +940,8 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -890,6 +974,8 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -906,6 +992,8 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -922,6 +1010,8 @@ export type UserCreateWithoutSentGroupInvitationsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -938,6 +1028,8 @@ export type UserUncheckedCreateWithoutSentGroupInvitationsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -959,6 +1051,8 @@ export type UserCreateWithoutReceivedGroupInvitationsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -975,6 +1069,8 @@ export type UserUncheckedCreateWithoutReceivedGroupInvitationsInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -1007,6 +1103,8 @@ export type UserUpdateWithoutSentGroupInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -1023,6 +1121,8 @@ export type UserUncheckedUpdateWithoutSentGroupInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1050,6 +1150,8 @@ export type UserUpdateWithoutReceivedGroupInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -1066,6 +1168,8 @@ export type UserUncheckedUpdateWithoutReceivedGroupInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1082,6 +1186,8 @@ export type UserCreateWithoutCreatedGroupTasksInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -1098,6 +1204,8 @@ export type UserUncheckedCreateWithoutCreatedGroupTasksInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -1119,6 +1227,8 @@ export type UserCreateWithoutAssignedGroupTasksInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
@@ -1135,6 +1245,8 @@ export type UserUncheckedCreateWithoutAssignedGroupTasksInput = {
   id: string
   displayName?: string | null
   avatarUrl?: string | null
+  username: string
+  discoverability?: $Enums.UserDiscoverability
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
@@ -1167,6 +1279,8 @@ export type UserUpdateWithoutCreatedGroupTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -1183,6 +1297,8 @@ export type UserUncheckedUpdateWithoutCreatedGroupTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1210,6 +1326,8 @@ export type UserUpdateWithoutAssignedGroupTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
@@ -1226,6 +1344,8 @@ export type UserUncheckedUpdateWithoutAssignedGroupTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  discoverability?: Prisma.EnumUserDiscoverabilityFieldUpdateOperationsInput | $Enums.UserDiscoverability
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -1345,6 +1465,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   displayName?: boolean
   avatarUrl?: boolean
+  username?: boolean
+  discoverability?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -1363,6 +1485,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   displayName?: boolean
   avatarUrl?: boolean
+  username?: boolean
+  discoverability?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1371,6 +1495,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   displayName?: boolean
   avatarUrl?: boolean
+  username?: boolean
+  discoverability?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1379,11 +1505,13 @@ export type UserSelectScalar = {
   id?: boolean
   displayName?: boolean
   avatarUrl?: boolean
+  username?: boolean
+  discoverability?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "displayName" | "avatarUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "displayName" | "avatarUrl" | "username" | "discoverability" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   subjects?: boolean | Prisma.User$subjectsArgs<ExtArgs>
@@ -1416,6 +1544,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     displayName: string | null
     avatarUrl: string | null
+    username: string
+    discoverability: $Enums.UserDiscoverability
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1853,6 +1983,8 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly displayName: Prisma.FieldRef<"User", 'String'>
   readonly avatarUrl: Prisma.FieldRef<"User", 'String'>
+  readonly username: Prisma.FieldRef<"User", 'String'>
+  readonly discoverability: Prisma.FieldRef<"User", 'UserDiscoverability'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

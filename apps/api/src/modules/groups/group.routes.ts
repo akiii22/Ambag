@@ -5,6 +5,7 @@ import { requireAuth } from "../../middleware/auth.js";
 import {
   createGroupSchema,
   updateGroupSchema,
+  createGroupInvitationSchema,
 } from "./group.schema.js";
 
 import {
@@ -13,6 +14,7 @@ import {
   getGroupById,
   updateGroup,
   deleteGroup,
+  sendGroupInvitation,
   acceptGroupInvitation,
   declineGroupInvitation,
   getReceivedInvitations,
@@ -57,6 +59,93 @@ router.post("/", async (req, res, next) => {
     return res.status(201).json({
       message: "Group created successfully.",
       group,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// POST /groups/:id/invitations
+router.post("/:id/invitations", async (req, res, next) => {
+  try {
+    const validation = createGroupInvitationSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      return res.status(400).json({
+        message: "Invalid invitation information.",
+        errors: validation.error.flatten(),
+      });
+    }
+
+    const invitation = await sendGroupInvitation(
+      req.user!.id,
+      req.params.id,
+      validation.data,
+    );
+
+    return res.status(201).json({
+      message: "Group invitation sent successfully.",
+      invitation,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// POST /groups/invitations/:invitationId/accept
+router.post("/invitations/:invitationId/accept", async (req, res, next) => {
+  try {
+    const result = await acceptGroupInvitation(
+      req.user!.id,
+      req.params.invitationId,
+    );
+
+    if (!result) {
+      return res.status(404).json({
+        message: "Invitation not found or no longer pending.",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Group invitation accepted successfully.",
+      invitation: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// POST /groups/invitations/:invitationId/decline
+router.post("/invitations/:invitationId/decline", async (req, res, next) => {
+  try {
+    const result = await declineGroupInvitation(
+      req.user!.id,
+      req.params.invitationId,
+    );
+
+    if (!result) {
+      return res.status(404).json({
+        message: "Invitation not found or no longer pending.",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Group invitation declined successfully.",
+      invitation: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /groups/invitations/received
+router.get("/invitations/received", async (req, res, next) => {
+  try {
+    const invitations = await getReceivedInvitations(req.user!.id);
+
+    return res.status(200).json({
+      message: "Received invitations retrieved successfully.",
+      invitations,
     });
   } catch (error) {
     next(error);
@@ -135,67 +224,6 @@ router.delete("/:id", async (req, res, next) => {
 
     return res.status(200).json({
       message: "Group deleted successfully.",
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-router.post("/invitations/:invitationId/accept", async (req, res, next) => {
-  try {
-    const invitationId = req.params.invitationId;
-
-    const result = await acceptGroupInvitation(
-      req.user!.id,
-      invitationId
-    );
-
-    if (!result) {
-      return res.status(404).json({
-        message: "Invitation not found or no longer pending.",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Group invitation accepted successfully.",
-      invitation: result,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-router.post("/invitations/:invitationId/decline", async (req, res, next) => {
-  try {
-    const invitationId = req.params.invitationId;
-
-    const result = await declineGroupInvitation(
-      req.user!.id,
-      invitationId
-    );
-
-    if (!result) {
-      return res.status(404).json({
-        message: "Invitation not found or no longer pending.",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Group invitation declined successfully.",
-      invitation: result,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-router.get("/invitations/received", async (req, res, next) => {
-  try {
-    const invitations = await getReceivedInvitations(req.user!.id);
-
-    return res.status(200).json({
-      message: "Received invitations retrieved successfully.",
-      invitations,
     });
   } catch (error) {
     next(error);

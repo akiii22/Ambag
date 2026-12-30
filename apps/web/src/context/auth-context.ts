@@ -9,6 +9,7 @@ export interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (input: {
     displayName: string;
+    username: string;
     email: string;
     password: string;
   }) => Promise<{

@@ -19,7 +19,6 @@ import CalendarPage from "./pages/CalendarPage";
 import GroupsPage from "./pages/GroupsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-
 import { useAuth } from "./context/useAuth";
 import GroupDetailsPage from "./pages/GroupDetailsPage";
 
@@ -119,6 +118,7 @@ export default function App() {
           path="*"
           element={<Navigate to="/dashboard" replace />}
         />
+
       </Routes>
     </BrowserRouter>
   );

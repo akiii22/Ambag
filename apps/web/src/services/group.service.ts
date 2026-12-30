@@ -32,13 +32,26 @@ interface InvitationResponse {
   message: string;
   invitation: {
     invitationId: string;
-    groupId: string;
+    groupId?: string;
     status: "accepted" | "declined";
   };
 }
 
 interface DeleteGroupResponse {
   message: string;
+}
+
+interface CreateInvitationResponse {
+  message: string;
+  invitation: {
+    id: string;
+    groupId: string;
+    inviterId: string;
+    inviteeId: string;
+    status: "pending";
+    createdAt: string;
+    respondedAt: string | null;
+  };
 }
 
 async function groupRequest<T>(
@@ -129,6 +142,23 @@ export const groupService = {
     );
   },
 
+  async sendInvitation(
+  accessToken: string,
+  groupId: string,
+  inviteeId: string,
+) {
+  const response = await groupRequest<CreateInvitationResponse>(
+    `/${encodeURIComponent(groupId)}/invitations`,
+    accessToken,
+    {
+      method: "POST",
+      body: JSON.stringify({ inviteeId }),
+    },
+  );
+
+  return response.invitation;
+},
+
   async getReceivedInvitations(accessToken: string) {
     const response = await groupRequest<InvitationsResponse>(
       "/invitations/received",
@@ -162,3 +192,4 @@ export const groupService = {
     return response.invitation;
   },
 };
+

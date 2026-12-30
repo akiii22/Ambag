@@ -62,12 +62,23 @@ enum GroupInvitationStatus {
   @@map("group_invitation_status")
 }
 
+// USER DISCOVERABILITY SETTINGS
+enum UserDiscoverability {
+  SCHOOL_ONLY
+  ALL_STUDENTS
+  NOBODY
+
+  @@map("user_discoverability")
+}
+
 // USER PROFILE
 // ID comes from Supabase Auth.
 model User {
   id          String  @id @db.Uuid
   displayName String? @map("display_name") @db.VarChar(100)
   avatarUrl   String? @map("avatar_url") @db.Text
+  username        String              @unique @db.VarChar(30)
+  discoverability UserDiscoverability @default(SCHOOL_ONLY) @map("discoverability")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)

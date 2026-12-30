@@ -18,6 +18,17 @@ export const registerSchema = z.object({
     .trim()
     .min(2, "Display name must contain at least 2 characters.")
     .max(100, "Display name must not exceed 100 characters."),
+
+  username: z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(3, "Username must contain at least 3 characters.")
+  .max(30, "Username must not exceed 30 characters.")
+  .regex(
+    /^[a-z0-9_]+$/,
+    "Username can only contain lowercase letters, numbers, and underscores.",
+  ),
 });
 
 export const loginSchema = z.object({

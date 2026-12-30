@@ -5,6 +5,25 @@ import { syncUserProfile } from "../users/user.service.js";
 
 import type { RegisterInput, LoginInput } from "./auth.schema.js";
 
+
+function getUsername(user: {
+  user_metadata?: Record<string, unknown>;
+}) {
+  const username = user.user_metadata?.username;
+
+  if (typeof username !== "string") {
+    return undefined;
+  }
+
+  const normalizedUsername = username.trim().toLowerCase();
+
+  if (!/^[a-z0-9_]{3,30}$/.test(normalizedUsername)) {
+    return undefined;
+  }
+
+  return normalizedUsername;
+}
+
 export async function registerUser(input: RegisterInput) {
   const { data, error } = await supabase.auth.signUp({
     email: input.email,
@@ -12,6 +31,7 @@ export async function registerUser(input: RegisterInput) {
     options: {
       data: {
         display_name: input.displayName,
+        username: input.username,
       },
     },
   });
@@ -24,18 +44,20 @@ export async function registerUser(input: RegisterInput) {
     throw new Error("Unable to create user account.");
   }
 
-  if (data.session) {
-    await syncUserProfile({
-      id: data.user.id,
-      displayName: input.displayName,
-    });
-  }
+  // Create the Ambag PostgreSQL profile,
+  // even when email confirmation is required.
+  const profile = await syncUserProfile({
+    id: data.user.id,
+    displayName: input.displayName,
+    username: input.username,
+  });
 
   return {
     user: {
       id: data.user.id,
       email: data.user.email,
-      displayName: input.displayName,
+      displayName: profile.displayName,
+      username: profile.username,
     },
     requiresEmailConfirmation: !data.session,
   };
@@ -57,6 +79,7 @@ export async function loginUser(input: LoginInput) {
 
   const profile = await syncUserProfile({
     id: data.user.id,
+    username: getUsername(data.user),
   });
 
   return {
@@ -84,6 +107,7 @@ export async function refreshUserSession(refreshToken: string) {
 
   const profile = await syncUserProfile({
     id: data.user.id,
+    username: getUsername(data.user),
   });
 
   return {

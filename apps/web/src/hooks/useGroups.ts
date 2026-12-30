@@ -123,3 +123,66 @@ export function useGroup(groupId: string) {
   });
 }
 
+export function useSendGroupInvitation(groupId: string) {
+  const { accessToken } = useAuth();
+
+  return useMutation({
+    mutationFn: (inviteeId: string) => {
+      if (!accessToken) {
+        throw new Error("You are not authenticated.");
+      }
+
+      return groupService.sendInvitation(
+        accessToken,
+        groupId,
+        inviteeId,
+      );
+    },
+  });
+}
+
+
+export function useReceivedInvitations() {
+  const { accessToken } = useAuth();
+
+  return useQuery({
+    queryKey: [...GROUPS_QUERY_KEY, "invitations", "received"],
+    queryFn: () => {
+      if (!accessToken) {
+        throw new Error("You are not authenticated.");
+      }
+
+      return groupService.getReceivedInvitations(accessToken);
+    },
+    enabled: Boolean(accessToken),
+  });
+}
+
+export function useRespondToInvitation() {
+  const { accessToken } = useAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      invitationId,
+      action,
+    }: {
+      invitationId: string;
+      action: "accept" | "decline";
+    }) => {
+      if (!accessToken) {
+        throw new Error("You are not authenticated.");
+      }
+
+      return action === "accept"
+        ? groupService.acceptInvitation(accessToken, invitationId)
+        : groupService.declineInvitation(accessToken, invitationId);
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: GROUPS_QUERY_KEY,
+      });
+    },
+  });
+}
