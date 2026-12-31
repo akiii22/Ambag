@@ -227,18 +227,64 @@ export async function sendGroupInvitation(
   }
 
   // 4. Verify that the invited student exists.
-  const invitee = await prisma.user.findUnique({
+const invitee = await prisma.user.findUnique({
+  where: {
+    id: input.inviteeId,
+  },
+  select: {
+    id: true,
+    discoverability: true,
+  },
+});
+
+
+
+  if (!invitee) {
+    throw new Error("Student not found.");
+  }
+
+
+  // 5. Check the invitee's discoverability settings.
+if (invitee.discoverability === "NOBODY") {
+  throw new Error("This student is not accepting invitations.");
+}
+
+if (invitee.discoverability === "SCHOOL_ONLY") {
+  // Find the inviter's active school memberships.
+  const inviterSchools = await prisma.schoolMembership.findMany({
     where: {
-      id: input.inviteeId,
+      userId: inviterId,
+      status: "active",
+    },
+    select: {
+      schoolId: true,
+    },
+  });
+
+  const schoolIds = inviterSchools.map(
+    (membership) => membership.schoolId,
+  );
+
+  // Check whether both students share an active school.
+  const sharedSchool = await prisma.schoolMembership.findFirst({
+    where: {
+      userId: input.inviteeId,
+      status: "active",
+      schoolId: {
+        in: schoolIds,
+      },
     },
     select: {
       id: true,
     },
   });
 
-  if (!invitee) {
-    throw new Error("Student not found.");
+  if (!sharedSchool) {
+    throw new Error(
+      "You cannot invite this student because of their privacy settings.",
+    );
   }
+}
 
   // 5. Prevent inviting existing members.
   const existingMembership = await prisma.groupMembership.findUnique({

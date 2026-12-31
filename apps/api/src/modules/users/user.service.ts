@@ -135,3 +135,34 @@ export async function searchUsers(
 }
 
 
+export async function updateUserDiscoverability(
+  userId: string,
+  discoverability: "ALL_STUDENTS" | "SCHOOL_ONLY" | "NOBODY",
+) {
+  return prisma.user.update({
+    where: {
+      id: userId,
+    },
+    data: {
+      discoverability,
+    },
+    select: {
+      id: true,
+      username: true,
+      discoverability: true,
+    },
+  });
+}
+
+export async function getUserDiscoverability(userId: string) {
+  return prisma.user.findUnique({
+    where: {
+      id: userId,
+    },
+    select: {
+      discoverability: true,
+    },
+  });
+}
+
+

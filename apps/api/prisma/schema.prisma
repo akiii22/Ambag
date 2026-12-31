@@ -78,7 +78,7 @@ model User {
   displayName String? @map("display_name") @db.VarChar(100)
   avatarUrl   String? @map("avatar_url") @db.Text
   username        String              @unique @db.VarChar(30)
-  discoverability UserDiscoverability @default(SCHOOL_ONLY) @map("discoverability")
+  discoverability UserDiscoverability @default(ALL_STUDENTS) @map("discoverability")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)

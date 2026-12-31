@@ -19,6 +19,7 @@ import CalendarPage from "./pages/CalendarPage";
 import GroupsPage from "./pages/GroupsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import SettingsPage from "./pages/SettingsPage";
 import { useAuth } from "./context/useAuth";
 import GroupDetailsPage from "./pages/GroupDetailsPage";
 
@@ -78,6 +79,8 @@ export default function App() {
               path="/dashboard"
               element={<DashboardPage />}
             />
+
+            <Route path="/settings" element={<SettingsPage />} />
 
             <Route
               path="/tasks"

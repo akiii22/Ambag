@@ -4,7 +4,13 @@ import { requireAuth } from "../../middleware/auth.js";
 import {
   searchUsers,
   isUsernameAvailable,
+  updateUserDiscoverability,
+  getUserDiscoverability,
 } from "./user.service.js";
+
+import {
+  updateDiscoverabilitySchema,
+} from "./user.schema.js";
 
 const router = Router();
 
@@ -35,6 +41,53 @@ router.get("/username-availability", async (req, res, next) => {
 
 // All routes below this point require authentication.
 router.use(requireAuth);
+
+// GET CURRENT USER DISCOVERABILITY
+// GET /users/me/discoverability
+router.get("/me/discoverability", async (req, res, next) => {
+  try {
+    const user = await getUserDiscoverability(req.user!.id);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User profile not found.",
+      });
+    }
+
+    return res.status(200).json({
+      discoverability: user.discoverability,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// UPDATE USER DISCOVERABILITY
+// PATCH /users/me/discoverability
+router.patch("/me/discoverability", async (req, res, next) => {
+  try {
+    const validation = updateDiscoverabilitySchema.safeParse(req.body);
+
+    if (!validation.success) {
+      return res.status(400).json({
+        message: "Invalid discoverability setting.",
+        errors: validation.error.flatten(),
+      });
+    }
+
+    const user = await updateUserDiscoverability(
+      req.user!.id,
+      validation.data.discoverability,
+    );
+
+    return res.status(200).json({
+      message: "Privacy settings updated successfully.",
+      user,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 
 // GET /users/search?q=jerome
 router.get("/search", async (req, res, next) => {

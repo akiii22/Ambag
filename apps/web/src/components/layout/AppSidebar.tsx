@@ -183,13 +183,19 @@ export default function AppSidebar({
             </span>
           </button>
 
-          <button
-            type="button"
-            className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50"
-          >
-            <Settings size={19} strokeWidth={1.8} />
-            Settings
-          </button>
+          <NavLink
+  to="/settings"
+  className={({ isActive }) =>
+    `mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
+      isActive
+        ? "bg-blue-50 text-blue-700"
+        : "text-slate-600 hover:bg-slate-50"
+    }`
+  }
+>
+  <Settings size={19} strokeWidth={1.8} />
+  Settings
+</NavLink>
         </div>
 
         {/* Sidebar footer */}
